@@ -3,17 +3,17 @@ package com.macro.mall.tiny.service;
 import com.macro.mall.tiny.domain.AdminUserDetails;
 
 /**
- * 后台用于管理Service
+ * 後臺用於管理Service
  * Created by macro on 2020/10/15.
  */
 public interface UmsAdminService {
     /**
-     * 根据用户名获取用户信息
+     * 根據使用者名稱獲取使用者資訊
      */
     AdminUserDetails getAdminByUsername(String username);
 
     /**
-     * 用户名密码登录
+     * 使用者名稱密碼登入
      */
     String login(String username, String password);
 }

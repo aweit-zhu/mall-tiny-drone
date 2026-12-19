@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 @Service
 public class UmsAdminServiceImpl implements UmsAdminService {
     /**
-     * 存放默认用户信息
+     * 存放預設使用者資訊
      */
     private List<AdminUserDetails> adminUserDetailsList = new ArrayList<>();
     @Autowired
@@ -65,13 +65,13 @@ public class UmsAdminServiceImpl implements UmsAdminService {
                 return token;
             }
             if (!passwordEncoder.matches(password, userDetails.getPassword())) {
-                throw new BadCredentialsException("密码不正确");
+                throw new BadCredentialsException("密碼不正確");
             }
             UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(userDetails, null, userDetails.getAuthorities());
             SecurityContextHolder.getContext().setAuthentication(authentication);
             token = jwtTokenUtil.generateToken(userDetails);
         } catch (AuthenticationException e) {
-            log.warn("登录异常:{}", e.getMessage());
+            log.warn("登入異常:{}", e.getMessage());
         }
         return token;
     }

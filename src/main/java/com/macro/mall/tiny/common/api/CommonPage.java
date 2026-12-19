@@ -5,7 +5,7 @@ import com.github.pagehelper.PageInfo;
 import java.util.List;
 
 /**
- * 分页数据封装类
+ * 分頁資料封裝類
  * Created by macro on 2019/4/19.
  */
 public class CommonPage<T> {
@@ -16,7 +16,7 @@ public class CommonPage<T> {
     private List<T> list;
 
     /**
-     * 将PageHelper分页后的list转为分页信息
+     * 將PageHelper分頁後的list轉為分頁資訊
      */
     public static <T> CommonPage<T> restPage(List<T> list) {
         CommonPage<T> result = new CommonPage<T>();

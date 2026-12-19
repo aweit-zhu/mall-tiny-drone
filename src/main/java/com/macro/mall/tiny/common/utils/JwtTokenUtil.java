@@ -14,11 +14,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * JwtToken生成的工具类
+ * JwtToken生成的工具類
  * JWT token的格式：header.payload.signature
- * header的格式（算法、token的类型）：
+ * header的格式（演算法、token的型別）：
  * {"alg": "HS512","typ": "JWT"}
- * payload的格式（用户名、创建时间、生成时间）：
+ * payload的格式（使用者名稱、建立時間、生成時間）：
  * {"sub":"wang","created":1489079981393,"exp":1489684781}
  * signature的生成算法：
  * HMACSHA512(base64UrlEncode(header) + "." +base64UrlEncode(payload),secret)
@@ -35,7 +35,7 @@ public class JwtTokenUtil {
     private Long expiration;
 
     /**
-     * 根据负责生成JWT的token
+     * 根據負責生成JWT的token
      */
     private String generateToken(Map<String, Object> claims) {
         return Jwts.builder()
@@ -46,7 +46,7 @@ public class JwtTokenUtil {
     }
 
     /**
-     * 从token中获取JWT中的负载
+     * 從token中獲取JWT中的負載
      */
     private Claims getClaimsFromToken(String token) {
         Claims claims = null;
@@ -56,20 +56,20 @@ public class JwtTokenUtil {
                     .parseClaimsJws(token)
                     .getBody();
         } catch (Exception e) {
-            LOGGER.info("JWT格式验证失败:{}",token);
+            LOGGER.info("JWT格式驗證失敗:{}",token);
         }
         return claims;
     }
 
     /**
-     * 生成token的过期时间
+     * 生成token的過期時間
      */
     private Date generateExpirationDate() {
         return new Date(System.currentTimeMillis() + expiration * 1000);
     }
 
     /**
-     * 从token中获取登录用户名
+     * 從token中獲取登入使用者名稱
      */
     public String getUserNameFromToken(String token) {
         String username;
@@ -83,10 +83,10 @@ public class JwtTokenUtil {
     }
 
     /**
-     * 验证token是否还有效
+     * 驗證token是否還有效
      *
-     * @param token       客户端传入的token
-     * @param userDetails 从数据库中查询出来的用户信息
+     * @param token       客戶端傳入的token
+     * @param userDetails 從資料庫中查詢出來的使用者資訊
      */
     public boolean validateToken(String token, UserDetails userDetails) {
         String username = getUserNameFromToken(token);
@@ -94,7 +94,7 @@ public class JwtTokenUtil {
     }
 
     /**
-     * 判断token是否已经失效
+     * 判斷token是否已經失效
      */
     private boolean isTokenExpired(String token) {
         Date expiredDate = getExpiredDateFromToken(token);
@@ -102,7 +102,7 @@ public class JwtTokenUtil {
     }
 
     /**
-     * 从token中获取过期时间
+     * 從token中獲取過期時間
      */
     private Date getExpiredDateFromToken(String token) {
         Claims claims = getClaimsFromToken(token);
@@ -110,7 +110,7 @@ public class JwtTokenUtil {
     }
 
     /**
-     * 根据用户信息生成token
+     * 根據使用者資訊生成token
      */
     public String generateToken(UserDetails userDetails) {
         Map<String, Object> claims = new HashMap<>();
@@ -120,7 +120,7 @@ public class JwtTokenUtil {
     }
 
     /**
-     * 判断token是否可以被刷新
+     * 判斷token是否可以被重新整理
      */
     public boolean canRefresh(String token) {
         return !isTokenExpired(token);

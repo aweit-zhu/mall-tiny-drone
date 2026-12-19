@@ -6,32 +6,32 @@ steps:
     image: maven:3-jdk-8
     volumes: 
       - name: maven-cache
-        path: /root/.m2 # 将maven下载依赖的目录挂载出来，防止重复下载
+        path: /root/.m2 # 將maven下載依賴的目錄掛載出來，防止重複下載
       - name: maven-build
-        path: /app/build # 将应用打包好的Jar和执行脚本挂载出来
+        path: /app/build # 將應用打包好的Jar和執行指令碼掛載出來
     commands: 
       - mvn clean package
       - cp target/mall-tiny-drone-1.0-SNAPSHOT.jar /app/build/mall-tiny-drone-1.0-SNAPSHOT.jar
       - cp Dockerfile /app/build/Dockerfile
       - cp run.sh /app/build/run.sh
   - name: build-start
-    image: appleboy/drone-ssh # SSH工具镜像
+    image: appleboy/drone-ssh # SSH工具映象
     settings:
-      host: 172.31.93.122 # 远程连接地址
-      username: root # 远程连接账号
+      host: 172.31.93.122 # 遠端連線地址
+      username: root # 遠端連線賬號
       password:
-        from_secret: ssh_password # 从Secret中读取SSH密码
-      port: 2222 # 远程连接端口
-      command_timeout: 5m # 远程执行命令超时时间
+        from_secret: ssh_password # 從Secret中讀取SSH密碼
+      port: 2222 # 遠端連線埠
+      command_timeout: 5m # 遠端執行命令超時時間
       script:
-        - cd /mydata/maven/build # 进入宿主机构建目录
-        - chmod +x run.sh # 更改为可执行脚本
-        - ./run.sh # 运行脚本打包应用镜像并运行
+        - cd /mydata/maven/build # 進入宿主機構建目錄
+        - chmod +x run.sh # 更改為可執行指令碼
+        - ./run.sh # 執行指令碼打包應用映象並執行
         
-volumes: # 定义流水线挂载目录，用于共享数据
+volumes: # 定義流水線掛載目錄，用於共享資料
   - name: maven-build
     host:
-      path: /mydata/maven/build # 从宿主机中挂载的目录
+      path: /mydata/maven/build # 從宿主機中掛載的目錄
   - name: maven-cache
     host:
       path: /mydata/maven/cache

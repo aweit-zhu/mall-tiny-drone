@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Swagger2API文档的配置
+ * Swagger2API文件的配置
  */
 @Configuration
 public class Swagger2Config {
@@ -26,7 +26,7 @@ public class Swagger2Config {
                 .apis(RequestHandlerSelectors.basePackage("com.macro.mall.tiny.controller"))
                 .paths(PathSelectors.any())
                 .build()
-                //添加登录认证
+                //新增登入認證
                 .securitySchemes(securitySchemes())
                 .securityContexts(securityContexts());
     }
@@ -41,7 +41,7 @@ public class Swagger2Config {
     }
 
     private List<SecurityScheme> securitySchemes() {
-        //设置请求头信息
+        //設定請求頭資訊
         List<SecurityScheme> result = new ArrayList<>();
         ApiKey apiKey = new ApiKey("Authorization", "Authorization", "header");
         result.add(apiKey);
@@ -49,7 +49,7 @@ public class Swagger2Config {
     }
 
     private List<SecurityContext> securityContexts() {
-        //设置需要登录认证的路径
+        //設定需要登入認證的路徑
         List<SecurityContext> result = new ArrayList<>();
         result.add(getContextByPath("/brand/.*"));
         return result;

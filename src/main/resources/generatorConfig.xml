@@ -9,33 +9,33 @@
         <property name="beginningDelimiter" value="`"/>
         <property name="endingDelimiter" value="`"/>
         <property name="javaFileEncoding" value="UTF-8"/>
-        <!-- 为模型生成序列化方法-->
+        <!-- 為模型生成序列化方法-->
         <plugin type="org.mybatis.generator.plugins.SerializablePlugin"/>
-        <!-- 为生成的Java模型创建一个toString方法 -->
+        <!-- 為生成的Java模型建立一個toString方法 -->
         <plugin type="org.mybatis.generator.plugins.ToStringPlugin"/>
-        <!--可以自定义生成model的代码注释-->
+        <!--可以自定義生成model的程式碼註釋-->
         <commentGenerator type="com.macro.mall.tiny.mbg.CommentGenerator">
-            <!-- 是否去除自动生成的注释 true：是 ： false:否 -->
+            <!-- 是否去除自動生成的註釋 true：是 ： false:否 -->
             <property name="suppressAllComments" value="true"/>
             <property name="suppressDate" value="true"/>
             <property name="addRemarkComments" value="true"/>
         </commentGenerator>
-        <!--配置数据库连接-->
+        <!--配置資料庫連線-->
         <jdbcConnection driverClass="${jdbc.driverClass}"
                         connectionURL="${jdbc.connectionURL}"
                         userId="${jdbc.userId}"
                         password="${jdbc.password}">
-            <!--解决mysql驱动升级到8.0后不生成指定数据库代码的问题-->
+            <!--解決mysql驅動升級到8.0後不生成指定資料庫程式碼的問題-->
             <property name="nullCatalogMeansCurrent" value="true" />
         </jdbcConnection>
-        <!--指定生成model的路径-->
+        <!--指定生成model的路徑-->
         <javaModelGenerator targetPackage="com.macro.mall.tiny.mbg.model" targetProject="mall-tiny-drone\src\main\java"/>
-        <!--指定生成mapper.xml的路径-->
+        <!--指定生成mapper.xml的路徑-->
         <sqlMapGenerator targetPackage="com.macro.mall.tiny.mbg.mapper" targetProject="mall-tiny-drone\src\main\resources"/>
-        <!--指定生成mapper接口的的路径-->
+        <!--指定生成mapper介面的的路徑-->
         <javaClientGenerator type="XMLMAPPER" targetPackage="com.macro.mall.tiny.mbg.mapper"
                              targetProject="mall-tiny-drone\src\main\java"/>
-        <!--生成全部表tableName设为%-->
+        <!--生成全部表tableName設為%-->
         <table tableName="pms_brand">
             <generatedKey column="id" sqlStatement="MySql" identity="true"/>
         </table>

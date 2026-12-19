@@ -16,11 +16,11 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * 后台用户管理
+ * 後臺使用者管理
  * Created by macro on 2018/4/26.
  */
 @Controller
-@Api(tags = "UmsAdminController", description = "后台用户管理")
+@Api(tags = "UmsAdminController", description = "後臺使用者管理")
 @RequestMapping("/admin")
 public class UmsAdminController {
     @Autowired
@@ -31,13 +31,13 @@ public class UmsAdminController {
     private String tokenHead;
 
 
-    @ApiOperation(value = "登录以后返回token")
+    @ApiOperation(value = "登入以後返回token")
     @RequestMapping(value = "/login", method = RequestMethod.POST)
     @ResponseBody
     public CommonResult login(@RequestParam String username, @RequestParam String password) {
         String token = adminService.login(username, password);
         if (token == null) {
-            return CommonResult.validateFailed("用户名或密码错误");
+            return CommonResult.validateFailed("使用者名稱或密碼錯誤");
         }
         Map<String, String> tokenMap = new HashMap<>();
         tokenMap.put("token", token);

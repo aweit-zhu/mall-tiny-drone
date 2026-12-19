@@ -48,27 +48,27 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity httpSecurity) throws Exception {
         List<String> urls = ignoreUrlsConfig.getUrls();
         String[] urlArray = ArrayUtil.toArray(urls, String.class);
-        httpSecurity.csrf()// 由于使用的是JWT，我们这里不需要csrf
+        httpSecurity.csrf()// 由於使用的是JWT，我們這裡不需要csrf
                 .disable()
-                .sessionManagement()// 基于token，所以不需要session
+                .sessionManagement()// 基於token，所以不需要session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 .and()
                 .authorizeRequests()
-                .antMatchers(HttpMethod.GET,urlArray) // 允许对于网站静态资源的无授权访问
+                .antMatchers(HttpMethod.GET,urlArray) // 允許對於網站靜態資源的無授權訪問
                 .permitAll()
-                .antMatchers(HttpMethod.POST,urlArray) // 允许对于网站静态资源的无授权访问
+                .antMatchers(HttpMethod.POST,urlArray) // 允許對於網站靜態資源的無授權訪問
                 .permitAll()
-                .antMatchers("/admin/login")// 对登录注册要允许匿名访问
+                .antMatchers("/admin/login")// 對登入註冊要允許匿名訪問
                 .permitAll()
-                .antMatchers(HttpMethod.OPTIONS)//跨域请求会先进行一次options请求
+                .antMatchers(HttpMethod.OPTIONS)//跨域請求會先進行一次options請求
                 .permitAll()
-                .anyRequest()// 除上面外的所有请求全部需要鉴权认证
+                .anyRequest()// 除上面外的所有請求全部需要鑑權認證
                 .authenticated();
-        // 禁用缓存
+        // 禁用快取
         httpSecurity.headers().cacheControl();
         // 添加JWT filter
         httpSecurity.addFilterBefore(jwtAuthenticationTokenFilter(), UsernamePasswordAuthenticationFilter.class);
-        //添加自定义未授权和未登录结果返回
+        //新增自定義未授權和未登入結果返回
         httpSecurity.exceptionHandling()
                 .accessDeniedHandler(restfulAccessDeniedHandler)
                 .authenticationEntryPoint(restAuthenticationEntryPoint);
@@ -87,13 +87,13 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 
     @Bean
     public UserDetailsService userDetailsService() {
-        //获取登录用户信息
+        //獲取登入使用者資訊
         return username -> {
             AdminUserDetails admin = adminService.getAdminByUsername(username);
             if (admin != null) {
                 return admin;
             }
-            throw new UsernameNotFoundException("用户名或密码错误");
+            throw new UsernameNotFoundException("使用者名稱或密碼錯誤");
         };
     }
 

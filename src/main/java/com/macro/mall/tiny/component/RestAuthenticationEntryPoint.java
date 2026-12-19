@@ -12,7 +12,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 /**
- * 当未登录或者token失效访问接口时，自定义的返回结果
+ * 當未登入或者token失效訪問介面時，自定義的返回結果
  * Created by macro on 2018/5/14.
  */
 @Component

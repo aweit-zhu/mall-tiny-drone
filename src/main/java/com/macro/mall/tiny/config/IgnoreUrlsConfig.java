@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 用于配置白名单资源路径
+ * 用於配置白名單資源路徑
  * Created by macro on 2018/11/5.
  */
 @Getter

@@ -31,7 +31,7 @@ public class PmsBrandController {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(PmsBrandController.class);
 
-    @ApiOperation("获取所有品牌列表")
+    @ApiOperation("獲取所有品牌列表")
     @RequestMapping(value = "listAll", method = RequestMethod.GET)
     @ResponseBody
     public CommonResult<List<PmsBrand>> getBrandList() {
@@ -49,7 +49,7 @@ public class PmsBrandController {
             commonResult = CommonResult.success(pmsBrand);
             LOGGER.debug("createBrand success:{}", pmsBrand);
         } else {
-            commonResult = CommonResult.failed("操作失败");
+            commonResult = CommonResult.failed("操作失敗");
             LOGGER.debug("createBrand failed:{}", pmsBrand);
         }
         return commonResult;
@@ -66,13 +66,13 @@ public class PmsBrandController {
             commonResult = CommonResult.success(pmsBrandDto);
             LOGGER.debug("updateBrand success:{}", pmsBrandDto);
         } else {
-            commonResult = CommonResult.failed("操作失败");
+            commonResult = CommonResult.failed("操作失敗");
             LOGGER.debug("updateBrand failed:{}", pmsBrandDto);
         }
         return commonResult;
     }
 
-    @ApiOperation("删除指定id的品牌")
+    @ApiOperation("刪除指定id的品牌")
     @RequestMapping(value = "/delete/{id}", method = RequestMethod.GET)
     @ResponseBody
     @PreAuthorize("hasRole('ADMIN')")
@@ -83,23 +83,23 @@ public class PmsBrandController {
             return CommonResult.success(null);
         } else {
             LOGGER.debug("deleteBrand failed :id={}", id);
-            return CommonResult.failed("操作失败");
+            return CommonResult.failed("操作失敗");
         }
     }
 
-    @ApiOperation("分页查询品牌列表")
+    @ApiOperation("分頁查詢品牌列表")
     @RequestMapping(value = "/list", method = RequestMethod.GET)
     @ResponseBody
     @PreAuthorize("hasRole('ADMIN')")
     public CommonResult<CommonPage<PmsBrand>> listBrand(@RequestParam(value = "pageNum", defaultValue = "1")
-                                                        @ApiParam("页码") Integer pageNum,
+                                                        @ApiParam("頁碼") Integer pageNum,
                                                         @RequestParam(value = "pageSize", defaultValue = "3")
-                                                        @ApiParam("每页数量") Integer pageSize) {
+                                                        @ApiParam("每頁數量") Integer pageSize) {
         List<PmsBrand> brandList = brandService.listBrand(pageNum, pageSize);
         return CommonResult.success(CommonPage.restPage(brandList));
     }
 
-    @ApiOperation("获取指定id的品牌详情")
+    @ApiOperation("獲取指定id的品牌詳情")
     @RequestMapping(value = "/{id}", method = RequestMethod.GET)
     @ResponseBody
     @PreAuthorize("hasRole('ADMIN')")

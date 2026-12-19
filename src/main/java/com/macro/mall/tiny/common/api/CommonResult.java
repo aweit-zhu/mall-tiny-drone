@@ -1,7 +1,7 @@
 package com.macro.mall.tiny.common.api;
 
 /**
- * 通用返回对象
+ * 通用返回物件
  * Created by macro on 2019/4/19.
  */
 public class CommonResult<T> {
@@ -19,18 +19,18 @@ public class CommonResult<T> {
     }
 
     /**
-     * 成功返回结果
+     * 成功返回結果
      *
-     * @param data 获取的数据
+     * @param data 獲取的資料
      */
     public static <T> CommonResult<T> success(T data) {
         return new CommonResult<T>(ResultCode.SUCCESS.getCode(), ResultCode.SUCCESS.getMessage(), data);
     }
 
     /**
-     * 成功返回结果
+     * 成功返回結果
      *
-     * @param data 获取的数据
+     * @param data 獲取的資料
      * @param  message 提示信息
      */
     public static <T> CommonResult<T> success(T data, String message) {
@@ -38,15 +38,15 @@ public class CommonResult<T> {
     }
 
     /**
-     * 失败返回结果
-     * @param errorCode 错误码
+     * 失敗返回結果
+     * @param errorCode 錯誤碼
      */
     public static <T> CommonResult<T> failed(IErrorCode errorCode) {
         return new CommonResult<T>(errorCode.getCode(), errorCode.getMessage(), null);
     }
 
     /**
-     * 失败返回结果
+     * 失敗返回結果
      * @param message 提示信息
      */
     public static <T> CommonResult<T> failed(String message) {
@@ -54,21 +54,21 @@ public class CommonResult<T> {
     }
 
     /**
-     * 失败返回结果
+     * 失敗返回結果
      */
     public static <T> CommonResult<T> failed() {
         return failed(ResultCode.FAILED);
     }
 
     /**
-     * 参数验证失败返回结果
+     * 引數驗證失敗返回結果
      */
     public static <T> CommonResult<T> validateFailed() {
         return failed(ResultCode.VALIDATE_FAILED);
     }
 
     /**
-     * 参数验证失败返回结果
+     * 引數驗證失敗返回結果
      * @param message 提示信息
      */
     public static <T> CommonResult<T> validateFailed(String message) {
@@ -76,14 +76,14 @@ public class CommonResult<T> {
     }
 
     /**
-     * 未登录返回结果
+     * 未登入返回結果
      */
     public static <T> CommonResult<T> unauthorized(T data) {
         return new CommonResult<T>(ResultCode.UNAUTHORIZED.getCode(), ResultCode.UNAUTHORIZED.getMessage(), data);
     }
 
     /**
-     * 未授权返回结果
+     * 未授權返回結果
      */
     public static <T> CommonResult<T> forbidden(T data) {
         return new CommonResult<T>(ResultCode.FORBIDDEN.getCode(), ResultCode.FORBIDDEN.getMessage(), data);
